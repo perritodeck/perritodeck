@@ -151,8 +151,13 @@ class OllamaTest(unittest.TestCase):
             start = time.monotonic()
             self.assertIsNone(ollama.load({"model": "llama3.2"}))
             self.assertLess(time.monotonic() - start, 0.4)
+            loading = ollama._busy["load:llama3.2"]
             self.assertIn("still loading", ollama.load({"model": "llama3.2"}))
-            self.assertTrue(self.wait_for(lambda: "load:llama3.2" not in ollama._busy))
+            # Wait for the thread itself, not for it to leave _busy: it leaves _busy and then
+            # polls, and a poll still running in the next test makes that test's safe_poll()
+            # return without publishing anything.
+            loading.join(5)
+            self.assertFalse(loading.is_alive())
 
     def test_unload_all(self):
         Fake.state["loaded"].append(entry("llama3.2:latest", 1))
