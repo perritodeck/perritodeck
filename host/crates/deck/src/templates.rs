@@ -6,7 +6,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use chrono::{DateTime, TimeZone};
+use jiff::ZonedDateTime;
 
 /// What stands for a declared value that hasn't been reported yet.
 pub const PENDING: &str = "–";
@@ -31,15 +31,12 @@ pub fn is_declared(declared: &HashSet<String>, name: &str) -> bool {
         .is_some_and(|(i, _)| declared.contains(&name[..=i]))
 }
 
-pub fn render_title<Tz: TimeZone>(
+pub fn render_title(
     title: &str,
-    now: DateTime<Tz>,
+    now: &ZonedDateTime,
     live: &HashMap<String, String>,
     declared: &HashSet<String>,
-) -> String
-where
-    Tz::Offset: std::fmt::Display,
-{
+) -> String {
     if !title.contains('{') {
         return title.to_owned();
     }
@@ -54,9 +51,9 @@ where
         };
         let name = &after[..close];
         match name {
-            "time_s" => out.push_str(&now.format("%H:%M:%S").to_string()),
-            "time" => out.push_str(&now.format("%H:%M").to_string()),
-            "date" => out.push_str(&now.format("%a %-d %b").to_string()),
+            "time_s" => out.push_str(&now.strftime("%H:%M:%S").to_string()),
+            "time" => out.push_str(&now.strftime("%H:%M").to_string()),
+            "date" => out.push_str(&now.strftime("%a %-d %b").to_string()),
             _ => match live.get(name) {
                 Some(v) => out.push_str(v),
                 None if is_builtin(name) || is_declared(declared, name) => out.push_str(PENDING),
@@ -111,7 +108,16 @@ pub fn truthy(value: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::Utc;
+    use jiff::civil::date;
+    use jiff::tz::TimeZone;
+
+    /// 2026-10-11 21:07:45 UTC, a Sunday.
+    fn sunday_evening() -> ZonedDateTime {
+        date(2026, 10, 11)
+            .at(21, 7, 45, 0)
+            .to_zoned_datetime(TimeZone::UTC)
+            .unwrap()
+    }
 
     #[test]
     fn follow_names_lose_their_braces() {
@@ -126,12 +132,37 @@ mod tests {
         assert_eq!(follow_name("{obs:scene"), "{obs:scene");
     }
 
+    /// The clock shows the time where the computer is, and a day of the month without a
+    /// leading zero.
     #[test]
-    fn replaces_known_tokens_only() {
-        let now = Utc.with_ymd_and_hms(2026, 10, 11, 21, 7, 45).unwrap();
+    fn clock_tokens_follow_the_time_zone() {
         let none = HashMap::new();
         let nothing = HashSet::new();
-        let render = |t: &str, live: &HashMap<String, String>| render_title(t, now, live, &nothing);
+        let at = |tz: &str| sunday_evening().in_tz(tz).unwrap();
+        let render = |t: &str, now: &ZonedDateTime| render_title(t, now, &none, &nothing);
+        assert_eq!(
+            render("{date} {time}", &at("America/New_York")),
+            "Sun 11 Oct 17:07"
+        );
+        // Past midnight in India, half an hour off the hour.
+        assert_eq!(
+            render("{date} {time_s}", &at("Asia/Kolkata")),
+            "Mon 12 Oct 02:37:45"
+        );
+        let early = date(2026, 3, 4)
+            .at(9, 5, 0, 0)
+            .to_zoned_datetime(TimeZone::UTC)
+            .unwrap();
+        assert_eq!(render("{date} {time}", &early), "Wed 4 Mar 09:05");
+    }
+
+    #[test]
+    fn replaces_known_tokens_only() {
+        let now = sunday_evening();
+        let none = HashMap::new();
+        let nothing = HashSet::new();
+        let render =
+            |t: &str, live: &HashMap<String, String>| render_title(t, &now, live, &nothing);
         assert_eq!(render("{time}", &none), "21:07");
         assert_eq!(render("{time_s}", &none), "21:07:45");
         assert_eq!(render("{date}", &none), "Sun 11 Oct");
@@ -151,7 +182,7 @@ mod tests {
 
     #[test]
     fn declared_values_wait_with_a_dash() {
-        let now = Utc.with_ymd_and_hms(2026, 10, 11, 21, 7, 45).unwrap();
+        let now = sunday_evening();
         let declared = HashSet::from([
             "plugin:dev.perritodeck.sysmon:disk".to_string(),
             "plugin:dev.perritodeck.uptime:up:".to_string(),
@@ -160,7 +191,7 @@ mod tests {
             "plugin:dev.perritodeck.uptime:up:nas".to_string(),
             "up".to_string(),
         )]);
-        let render = |t: &str| render_title(t, now, &live, &declared);
+        let render = |t: &str| render_title(t, &now, &live, &declared);
         // Declared but not reported yet: a dash, not the raw token.
         assert_eq!(
             render("Disk {plugin:dev.perritodeck.sysmon:disk}"),
@@ -187,10 +218,11 @@ mod tests {
     /// its own values show "–", as they do while OBS or Home Assistant can't be asked.
     #[test]
     fn the_hosts_own_values_wait_with_a_dash() {
-        let now = Utc.with_ymd_and_hms(2026, 10, 11, 21, 7, 45).unwrap();
+        let now = sunday_evening();
         let nothing = HashSet::new();
         let none = HashMap::new();
-        let render = |t: &str, live: &HashMap<String, String>| render_title(t, now, live, &nothing);
+        let render =
+            |t: &str, live: &HashMap<String, String>| render_title(t, &now, live, &nothing);
         assert_eq!(render("{obs:scene}", &none), "–");
         assert_eq!(render("{obs:recording} {obs:streaming}", &none), "– –");
         assert_eq!(render("CPU {cpu}\nRAM {mem}", &none), "CPU –\nRAM –");

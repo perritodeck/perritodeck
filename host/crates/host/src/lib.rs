@@ -593,6 +593,12 @@ impl Host {
             );
         }
 
+        // Without it, clock keys and log file dates use UTC. On Windows the zone's name is
+        // mapped to the time zone database, and a few outdated Windows zones have no match.
+        if let Err(e) = jiff::tz::TimeZone::try_system() {
+            warn!("couldn't tell this computer's time zone, so clock keys show UTC: {e}");
+        }
+
         if let Some(shipped) = opts.mcp_bridge.clone() {
             let data = dir.clone();
             let installed =

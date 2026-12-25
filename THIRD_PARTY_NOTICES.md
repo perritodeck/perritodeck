@@ -32,7 +32,7 @@ unmodified unless noted:
 
 ## Rust crates: Command-line host and shared crates
 
-382 crates (all target platforms; build-time crates included, test-only crates left out).
+384 crates (all target platforms; build-time crates included, test-only crates left out).
 
 <details><summary>Show the list</summary>
 
@@ -42,7 +42,6 @@ unmodified unless noted:
 | ab_glyph_rasterizer | 0.1.10 | Apache-2.0 |
 | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 |
 | aho-corasick | 1.1.5 | Unlicense OR MIT |
-| android_system_properties | 0.1.6 | MIT OR Apache-2.0 |
 | anstream | 1.0.0 | MIT OR Apache-2.0 |
 | anstyle | 1.0.14 | MIT OR Apache-2.0 |
 | anstyle-parse | 1.0.0 | MIT OR Apache-2.0 |
@@ -73,7 +72,6 @@ unmodified unless noted:
 | cc | 1.7.0 | MIT OR Apache-2.0 |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
 | cfg_aliases | 0.2.2 | MIT |
-| chrono | 0.4.45 | MIT OR Apache-2.0 |
 | clap | 4.6.7 | MIT OR Apache-2.0 |
 | clap_builder | 4.6.7 | MIT OR Apache-2.0 |
 | clap_derive | 4.6.7 | MIT OR Apache-2.0 |
@@ -149,8 +147,6 @@ unmodified unless noted:
 | http | 1.5.0 | MIT OR Apache-2.0 |
 | httparse | 1.10.1 | MIT OR Apache-2.0 |
 | hybrid-array | 0.4.15 | MIT OR Apache-2.0 |
-| iana-time-zone | 0.1.65 | MIT OR Apache-2.0 |
-| iana-time-zone-haiku | 0.1.2 | MIT OR Apache-2.0 |
 | icu_collections | 2.3.0 | Unicode-3.0 |
 | icu_locale_core | 2.3.0 | Unicode-3.0 |
 | icu_normalizer | 2.3.0 | Unicode-3.0 |
@@ -171,6 +167,11 @@ unmodified unless noted:
 | is-wsl | 0.4.0 | MIT |
 | is_terminal_polyfill | 1.70.2 | MIT OR Apache-2.0 |
 | itoa | 1.0.18 | MIT OR Apache-2.0 |
+| jiff | 1.1.1 | Unlicense OR MIT |
+| jiff-core | 1.1.1 | Unlicense OR MIT |
+| jiff-static | 1.1.1 | Unlicense OR MIT |
+| jiff-tzdb | 1.0.0 | Unlicense OR MIT |
+| jiff-tzdb-platform | 1.0.0 | Unlicense OR MIT |
 | js-sys | 0.3.106 | MIT OR Apache-2.0 |
 | kqueue | 1.2.1 | MIT |
 | kqueue-sys | 1.1.2 | MIT |
@@ -226,6 +227,8 @@ unmodified unless noted:
 | png | 0.17.16 | MIT OR Apache-2.0 |
 | png | 0.18.1 | MIT OR Apache-2.0 |
 | polycool | 0.4.0 | MIT OR Apache-2.0 |
+| portable-atomic | 1.15.0 | Apache-2.0 OR MIT |
+| portable-atomic-util | 0.2.8 | Apache-2.0 OR MIT |
 | potential_utf | 0.1.6 | Unicode-3.0 |
 | powerfmt | 0.2.1 | MIT OR Apache-2.0 |
 | ppv-lite86 | 0.2.21 | MIT OR Apache-2.0 |
@@ -354,7 +357,6 @@ unmodified unless noted:
 | windows | 0.61.3 | MIT OR Apache-2.0 |
 | windows-collections | 0.2.0 | MIT OR Apache-2.0 |
 | windows-core | 0.61.2 | MIT OR Apache-2.0 |
-| windows-core | 0.62.2 | MIT OR Apache-2.0 |
 | windows-future | 0.2.1 | MIT OR Apache-2.0 |
 | windows-implement | 0.60.2 | MIT OR Apache-2.0 |
 | windows-interface | 0.59.3 | MIT OR Apache-2.0 |
@@ -425,7 +427,7 @@ unmodified unless noted:
 
 ## Rust crates: Desktop app (Tauri)
 
-644 crates (all target platforms; build-time crates included, test-only crates left out).
+649 crates (all target platforms; build-time crates included, test-only crates left out).
 
 <details><summary>Show the list</summary>
 
@@ -661,10 +663,15 @@ unmodified unless noted:
 | javascriptcore-rs | 1.1.2 | MIT |
 | javascriptcore-rs-sys | 1.1.1 | MIT |
 | jiff | 0.2.38 | Unlicense OR MIT |
+| jiff | 1.1.1 | Unlicense OR MIT |
 | jiff-core | 0.1.1 | Unlicense OR MIT |
+| jiff-core | 1.1.1 | Unlicense OR MIT |
 | jiff-static | 0.2.38 | Unlicense OR MIT |
+| jiff-static | 1.1.1 | Unlicense OR MIT |
 | jiff-tzdb | 0.1.9 | Unlicense OR MIT |
+| jiff-tzdb | 1.0.0 | Unlicense OR MIT |
 | jiff-tzdb-platform | 0.1.3 | Unlicense OR MIT |
+| jiff-tzdb-platform | 1.0.0 | Unlicense OR MIT |
 | jni | 0.21.1 | MIT OR Apache-2.0 |
 | jni-sys | 0.3.1 | MIT OR Apache-2.0 |
 | jni-sys | 0.4.1 | MIT OR Apache-2.0 |
