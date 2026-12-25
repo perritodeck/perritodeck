@@ -476,8 +476,9 @@ After it's public:
   `e2e.yml` and `plugins.yml` are the full ones, and `ci.yml` calls `ios.yml`. Pushes and pull
   requests reach those through `ci.yml`, so don't add push or pull_request triggers back to
   them.
-- Run the iOS workflow on `macos-latest` (it's on `macos-14`, where the first iOS build
-  went green on 2026-10-24, with no rented Mac needed).
+- ✅ The iOS workflow runs on `macos-latest` (2026-12-25). It was on `macos-14`, where the first
+  iOS build went green on 2026-10-24, until GitHub retired that image; the weekly runs were
+  cancelled from 2026-11-09 until the change.
 - ✅ CLAUDE.md's CI section describes the public repo (2026-10-24), and the full matrices
   (2026-10-25).
 - Set the Android signing secrets and variables (item 11); they're needed for the first

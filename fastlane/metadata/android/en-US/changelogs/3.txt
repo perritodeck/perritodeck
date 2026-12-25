@@ -1,0 +1,1 @@
+Same app as 0.1.1. This version is a security update for PerritoDeck on the computer; Perrito itself hasn't changed.
