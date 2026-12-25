@@ -38,7 +38,7 @@ zip.workspace = true
 image = { workspace = true, features = ["png", "jpeg", "gif"] }
 perritodeck-protocol.workspace = true
 anyhow.workspace = true
-chrono.workspace = true
+jiff.workspace = true
 clap.workspace = true
 directories.workspace = true
 qrcode.workspace = true

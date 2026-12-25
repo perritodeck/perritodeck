@@ -2213,7 +2213,7 @@ fn key_spec(st: &Slot, page: usize, grid: Grid, index: u32, sliders: bool) -> Ke
                 title: agent_title.unwrap_or_else(|| {
                     render_title(
                         &look.title,
-                        chrono::Local::now(),
+                        &jiff::ZonedDateTime::now(),
                         &st.live.read().expect("live values poisoned"),
                         &st.declared.read().expect("declared values poisoned"),
                     )
@@ -2311,7 +2311,7 @@ fn key_image(
         title: agent.title.clone().unwrap_or_else(|| {
             render_title(
                 &look.title,
-                chrono::Local::now(),
+                &jiff::ZonedDateTime::now(),
                 &st.live.read().expect("live values poisoned"),
                 &st.declared.read().expect("declared values poisoned"),
             )

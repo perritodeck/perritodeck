@@ -41,7 +41,9 @@ sha2 = "0.11"
 tempfile = "3"
 ureq = { version = "3", features = ["json"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
-chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# The local clock for key titles and log files. Default features: on Windows the time zone
+# database is bundled and the Windows zone is mapped to it; elsewhere it reads the system's.
+jiff = "1.1"
 enigo = "0.6"
 open = { version = "5", features = ["shellexecute-on-windows"] } # ShellExecuteExW instead of a PowerShell per open, as the app already gets through tauri-plugin-opener
 clap = { version = "4", features = ["derive", "env"] }

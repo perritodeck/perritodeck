@@ -392,13 +392,13 @@ pub struct RotatingFile {
 }
 
 fn today() -> String {
-    chrono::Local::now().format("%Y-%m-%d").to_string()
+    jiff::ZonedDateTime::now().strftime("%Y-%m-%d").to_string()
 }
 
 fn file_day(path: &Path) -> Option<String> {
     let modified = fs::metadata(path).ok()?.modified().ok()?;
-    let local: chrono::DateTime<chrono::Local> = modified.into();
-    Some(local.format("%Y-%m-%d").to_string())
+    let local = jiff::ZonedDateTime::try_from(modified).ok()?;
+    Some(local.strftime("%Y-%m-%d").to_string())
 }
 
 /// `perritodeck.log`, then `perritodeck.1.log` … older.
