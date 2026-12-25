@@ -1115,7 +1115,8 @@ Still open:
 - **The Settings screenshots** (`docs/assets/screenshot-settings*.png`, made by
   `scripts/screenshots.mjs`) don't show the Open-source licences link yet; refresh them
   with the next round of screenshots.
-- **Store submissions** (F-Droid, with a reproducible v0.1.1, and winget; Flathub, AUR and
+- **Store submissions** (F-Droid, with a reproducible v0.1.1; winget is published since
+  2026-12-14, with 0.1.1, and each release needs a `wingetcreate update`; Flathub, AUR and
   Homebrew once Linux and macOS are in a release, D5; no IzzyOnDroid, decided 2026-10-25;
   no Google Play for now, D8) and **release
   automation** for them; **announcement prep** (demo video, launch post, good first
