@@ -23,7 +23,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    # macos-latest, like the other workflows: GitHub retired macos-14, and the weekly runs were
+    # cancelled from 2026-11-09 ("The configuration 'macos-14-arm64-us-default' is not supported").
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
