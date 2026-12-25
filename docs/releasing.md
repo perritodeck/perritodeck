@@ -208,4 +208,4 @@ Unsigned installers trigger SmartScreen until they build up reputation. The main
 Once it's set up, add a Windows-only step in the desktop job before "Build and bundle", behind a secret check like the macOS one, so a missing secret means an unsigned build and never a failed release.
 
 ## Not automated yet
-winget manifest (`wingetcreate new` after the first release), Homebrew cask, Flathub and AUR submissions (drafts in `packaging/`), a Play upload (`fastlane supply`) if Play is ever used (D8), signed `SHA256SUMS` (minisign, or GitHub artifact attestations, which need a public repository), Linux ARM64 builds (GitHub's free ARM runners are for public repositories).
+the winget update for each release (`wingetcreate update PerritoDeck.PerritoDeck --version <v> --urls <installer URL> --submit`, by hand for now; see `packaging/winget/SUBMIT.md`), Homebrew cask, Flathub and AUR submissions (drafts in `packaging/`), a Play upload (`fastlane supply`) if Play is ever used (D8), signed `SHA256SUMS` (minisign, or GitHub artifact attestations, which need a public repository), Linux ARM64 builds (GitHub's free ARM runners are for public repositories).

@@ -174,7 +174,8 @@ D7, D8, D12 and D13 were decided on 2026-10-17 and the rest on 2026-10-15, and e
   desktop with a tablet (M3-11), a real Mac. The MSI too, once it's been installed and
   tested.
 - Store submissions: the F-Droid merge request (with a v0.1.1 whose builds are
-  reproducible), winget (the NSIS installer); Flathub and AUR once Linux is in a release
+  reproducible); winget is done (0.1.0 and 0.1.1, merged 2026-12-14, microsoft/winget-pkgs#461850 and #506559);
+  Flathub and AUR once Linux is in a release
   (the drafts need the current plugin list and the MCP bridge). Not IzzyOnDroid (decided
   2026-10-25), and not Google Play for now (D8).
 - **To watch: Google's Android developer verification** (global from 2027). Apps

@@ -4,10 +4,12 @@
 points for the Linux channels the Release workflow doesn't cover. The workflow already makes
 the AppImage, `.deb` and `.rpm` (see [`docs/releasing.md`](../docs/releasing.md)).
 
-Ready to send for v0.1.0 (prepared 2026-10-25, not submitted; the maintainer submits):
-- **winget:** [`winget/manifests/p/PerritoDeck/PerritoDeck/0.1.0/`](winget/manifests/p/PerritoDeck/PerritoDeck/0.1.0/),
-  passes `winget validate`; how to submit in [`winget/SUBMIT.md`](winget/SUBMIT.md).
-- **F-Droid:** [`docs/fdroid/SUBMIT.md`](../docs/fdroid/SUBMIT.md), with the recipe next to it.
+- **winget: published.** v0.1.0's manifests,
+  [`winget/manifests/p/PerritoDeck/PerritoDeck/0.1.0/`](winget/manifests/p/PerritoDeck/PerritoDeck/0.1.0/),
+  merged as microsoft/winget-pkgs#461850 on 2026-12-14, and 0.1.1 as #506559 the same day;
+  `winget install PerritoDeck.PerritoDeck`.
+  Notes and how to submit later versions in [`winget/SUBMIT.md`](winget/SUBMIT.md).
+- **F-Droid** (ready to send): [`docs/fdroid/SUBMIT.md`](../docs/fdroid/SUBMIT.md), with the recipe next to it.
 
 | Channel | Files | Builds from |
 |---|---|---|

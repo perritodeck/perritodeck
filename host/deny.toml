@@ -33,6 +33,7 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant, merged into zbus 6 and so unmaintained, not a vulnerability. Linux only: zbus 5 comes in through ashpd (vendored enigo's Wayland portal input) and, in the app, Tauri's opener and single-instance plugins, none of which has a zbus 6 release yet. Accepted until they move to zbus 6 (decision D13, 2026-10-17)" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names, merged into zbus 6 and so unmaintained, not a vulnerability. Same Linux-only zbus 5 path and plan as RUSTSEC-2026-0370 (decision D13, 2026-10-17)" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive, merged into zbus 6 and so unmaintained, not a vulnerability. Same Linux-only zbus 5 path and plan as RUSTSEC-2026-0370 (decision D13, 2026-10-17)" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono, unmaintained (its maintainer is winding it down and recommends jiff), not a vulnerability. Used only to read the local clock with fixed format strings: {time}, {time_s} and {date} in key titles, and the day a log file belongs to; it parses nothing from outside. Accepted until it is replaced with jiff in its own change, which also changes how the Windows time zone is found (decision 2026-12-24)" },
     { id = "RUSTSEC-2024-0370", reason = "proc-macro-error, unmaintained, not a vulnerability. App only, Linux only and compile time only: the glib-macros and gtk3-macros of gtk-rs 0.18, which Tauri 2 (tao, wry, muda, webkit2gtk) needs. gtk-rs 0.19 drops it; accepted until Tauri moves to it (decision D13, 2026-10-17)" },
 ]
 

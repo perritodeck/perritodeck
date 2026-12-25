@@ -2,7 +2,23 @@
 
 The manifests for [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) are in
 [`manifests/p/PerritoDeck/PerritoDeck/0.1.0/`](manifests/p/PerritoDeck/PerritoDeck/0.1.0/),
-at the same path they take in winget-pkgs. Nothing has been submitted, forked or posted.
+at the same path they take in winget-pkgs.
+
+**Status: published.** Submitted on 2026-10-26 as
+[microsoft/winget-pkgs#461850](https://github.com/microsoft/winget-pkgs/pull/461850), which
+passed validation, was approved by a moderator and merged on 2026-12-14; `winget search --id
+PerritoDeck.PerritoDeck --exact` finds 0.1.0 the same day. The merged files are these three
+with CRLF line endings, a `# Created using wingetcreate` comment on top and `ReleaseDate`
+moved to the end of the installer manifest. Later versions go in with `wingetcreate update`
+(below), so this folder stays as the record of the first one.
+
+**0.1.1** went in on 2026-12-14 as
+[microsoft/winget-pkgs#506559](https://github.com/microsoft/winget-pkgs/pull/506559), merged
+the same day after a moderator's approval: the 0.1.0 manifests with the new version,
+installer URL and SHA-256 (checked against the release's `SHA256SUMS`), release date and
+release notes link, checked with `winget validate`, and committed to a branch of the
+`dmang-dev/winget-pkgs` fork through the GitHub API. That's the same result as `wingetcreate
+update`.
 
 | File | What it is |
 |---|---|
