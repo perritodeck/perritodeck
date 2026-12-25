@@ -373,8 +373,10 @@ See [docs/distribution.md](distribution.md) for each channel's requirements.
   Android app ships on GitHub Releases, and F-Droid comes later. The closed test,
   the data safety form and the `play-bundle` upload are off the launch path; the notes for
   later are under "Google Play" in `docs/distribution.md`.
-- [ ] **Desktop:** winget is the Windows channel: the v0.1.0 manifests are ready in
-  `packaging/winget/` ([SUBMIT.md](../packaging/winget/SUBMIT.md)). Flathub and AUR (from `packaging/`) wait for the
+- [x] **winget** (the Windows channel): `PerritoDeck.PerritoDeck` 0.1.0, submitted
+  2026-10-26 as microsoft/winget-pkgs#461850 and merged 2026-12-14, and 0.1.1
+  (#506559) the same day ([SUBMIT.md](../packaging/winget/SUBMIT.md)). Each release needs a `wingetcreate update`.
+- [ ] **Desktop, other channels:** Flathub and AUR (from `packaging/`) wait for the
   release that adds Linux, and a Homebrew cask for the one that adds macOS, best once
   notarised (D5).
 - [ ] Amazon Appstore (optional, for Fire tablet owners).
